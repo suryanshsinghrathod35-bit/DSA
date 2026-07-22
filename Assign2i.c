@@ -23,26 +23,28 @@ int main(){
     printf("Choose one: ");
     scanf("%d", &choice);
     if(choice==1){
-        int i,temp;
+        int i;
+        struct Book temp;;
         for(int j=0;j<entries-1;j++){
             for(i=0;i<entries-j-1;i++){
                 if(b[i].BookID>b[i+1].BookID){
-                temp = b[i].BookID;
-                b[i].BookID=b[i+1].BookID;
-                b[i+1].BookID=temp;
+                temp = b[i];
+                b[i]=b[i+1];
+                b[i+1]=temp;
                 comparisons++;
                 }   
             }swaps++;
         }
     }
     if(choice==2){
-        int i,temp;
+        int i;
+        struct Book temp;
         for(int j=0;j<entries-1;j++){
             for(i=0;i<entries-j-1;i++){
                 if(b[i].copies>b[i+1].copies){
-                temp = b[i].copies;
-                b[i].copies=b[i+1].copies;
-                b[i+1].copies=temp;
+                temp = b[i];
+                b[i]=b[i+1];
+                b[i+1]=temp;
                 comparisons++;
                 }   
             }swaps++;
