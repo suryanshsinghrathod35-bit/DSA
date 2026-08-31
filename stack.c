@@ -1,119 +1,102 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-// struct Node defines one linked-list node
-struct Node
-{
-    // data stores the value inside the node
+struct Node {
     int data;
-
-    // next stores the address of the next node
     struct Node *next;
 };
 
-int main()
-{
-    // top stores the address of the top node of the stack
-    // Initially, stack is empty, so top is NULL
-    struct Node *top = NULL;
+struct Node *top = NULL;
 
-    // newNode is used to create a new node
+// Push operation
+void push(int value) {
     struct Node *newNode;
 
-    // temp is a temporary pointer used for pop and display operations
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    newNode->data = value;
+    newNode->next = top;
+    top = newNode;
+
+    printf("%d pushed into stack\n", value);
+}
+
+// Pop operation
+void pop() {
     struct Node *temp;
 
-    int choice, value;
+    if (top == NULL) {
+        printf("Stack Underflow\n");
+        return;
+    }
 
-    do
-    {
-        printf("\n--- Stack Using Linked List ---\n");
-        printf("1. Push\n");
-        printf("2. Pop\n");
-        printf("3. Display\n");
-        printf("4. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+    temp = top;
 
-        switch(choice)
-        {
-            case 1:
-                // malloc creates memory for a new node during runtime
-                newNode = (struct Node*)malloc(sizeof(struct Node));
+    printf("%d popped from stack\n", temp->data);
 
-                printf("Enter value: ");
-                scanf("%d", &value);
+    top = top->next;
 
-                // Store the entered value inside the new node
-                newNode->data = value;
+    free(temp);
+}
 
-                // New node points to the old top node
-                newNode->next = top;
+// Traverse / Display stack
+void traverse() {
+    struct Node *temp = top;
 
-                // New node becomes the new top of the stack
-                top = newNode;
+    if (top == NULL) {
+        printf("Stack is empty\n");
+        return;
+    }
 
-                printf("Value pushed successfully.\n");
-                break;
+    printf("Stack: ");
 
-            case 2:
-                // Check whether stack is empty
-                if(top == NULL)
-                {
-                    printf("Stack is Empty.\n");
-                }
-                else
-                {
-                    // Store current top node in temp
-                    temp = top;
+    while (temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
 
-                    // Print the value which is going to be removed
-                    printf("Popped value: %d\n", temp->data);
+    printf("NULL\n");
+}
 
-                    // Move top to the next node
-                    top = top->next;
+// Search for an element
+void search(int value) {
+    struct Node *temp = top;
+    int position = 1;
 
-                    // Free memory of the old top node
-                    free(temp);
-                }
-                break;
-
-            case 3:
-                // Check whether stack is empty
-                if(top == NULL)
-                {
-                    printf("Stack is Empty.\n");
-                }
-                else
-                {
-                    // Start display from top node
-                    temp = top;
-
-                    printf("Stack: ");
-
-                    // Display all nodes until temp becomes NULL
-                    while(temp != NULL)
-                    {
-                        // Print current node data
-                        printf("%d -> ", temp->data);
-
-                        // Move temp to the next node
-                        temp = temp->next;
-                    }
-
-                    printf("NULL\n");
-                }
-                break;
-
-            case 4:
-                printf("Program Ended.\n");
-                break;
-
-            default:
-                printf("Invalid Choice.\n");
+    while (temp != NULL) {
+        if (temp->data == value) {
+            printf("%d found at position %d from top\n",
+                   value, position);
+            return;
         }
 
-    } while(choice != 4);
+        temp = temp->next;
+        position++;
+    }
+
+    printf("%d not found in stack\n", value);
+}
+
+int main() {
+
+    // Push elements
+    push(10);
+    push(20);
+    push(30);
+    push(40);
+
+    // Traverse
+    traverse();
+
+    // Search
+    search(30);
+    search(50);
+
+    // Pop
+    pop();
+
+    // Traverse after pop
+    traverse();
 
     return 0;
 }

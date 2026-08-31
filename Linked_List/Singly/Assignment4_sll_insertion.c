@@ -40,9 +40,9 @@ void insertAtPosition(int val, int pos) {
     newNode->data = val;
  
     struct Node *temp = head;
-    for (int i = 1; i < pos - 1 && temp != NULL; i++)
+    for (int i = 1; i < pos - 1 && temp != NULL; i++) {
         temp = temp->next;
- 
+    } 
     if (temp == NULL) {
         printf("Invalid position\n");
         free(newNode);
